@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Все кроссовки{% endblock %}
+
+{% block content %}
+  <h1>Каталог кроссовок</h1>
+
+  <form method="get" class="box">
+    <input type="text" name="search" placeholder="Название..." value="{{ search }}">
+    <input type="number" step="any" name="price_min" placeholder="Цена от" value="{{ price_min }}">
+    <input type="number" step="any" name="price_max" placeholder="Цена до" value="{{ price_max }}">
+    <select name="sort">
+      <option value="">Без сортировки</option>
+      <option value="price_asc" {% if sort == "price_asc" %}selected{% endif %}>Цена: дешевле</option>
+      <option value="price_desc" {% if sort == "price_desc" %}selected{% endif %}>Цена: дороже</option>
+      <option value="rating_desc" {% if sort == "rating_desc" %}selected{% endif %}>Рейтинг: выше</option>
+      <option value="rating_asc" {% if sort == "rating_asc" %}selected{% endif %}>Рейтинг: ниже</option>
+    </select>
+    <button type="submit">Найти</button>
+    <a href="{% url 'sneaker_list' %}">Сбросить</a>
+  </form>
+
+  {% for item in sneakers %}
+    <div class="box">
+      <h3>{{ item.name }}</h3>
+      <p>Бренд: {{ item.brand }} | Размер: {{ item.size }} | Рейтинг: {{ item.rating }}</p>
+      <p>Цена: {{ item.price }} | Релиз: {{ item.release_date }}</p>
+      <a href="{% url 'sneaker_detail' item.id %}">Подробнее</a>
+    </div>
+  {% empty %}
+    <div class="box">Ничего не найдено.</div>
+  {% endfor %}
+{% endblock %}
