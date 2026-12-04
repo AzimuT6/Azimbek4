@@ -7,6 +7,7 @@
     <a href="{% url 'sneaker_list' %}">← Назад к списку</a>
     <h1>{{ sneaker.name }}</h1>
     <p><strong>Бренд:</strong> {{ sneaker.brand }}</p>
+    <p><strong>Категория:</strong> {{ sneaker.category.name }}</p>
     <p><strong>Размер:</strong> {{ sneaker.size }}</p>
     <p><strong>Цена:</strong> {{ sneaker.price }}</p>
     <p><strong>Рейтинг:</strong> {{ sneaker.rating }}</p>

@@ -23,7 +23,7 @@
   {% for item in sneakers %}
     <div class="box">
       <h3>{{ item.name }}</h3>
-      <p>Бренд: {{ item.brand }} | Размер: {{ item.size }} | Рейтинг: {{ item.rating }}</p>
+      <p>Бренд: {{ item.brand }} | Категория: {{ item.category.name }} | Размер: {{ item.size }} | Рейтинг: {{ item.rating }}</p>
       <p>Цена: {{ item.price }} | Релиз: {{ item.release_date }}</p>
       <a href="{% url 'sneaker_detail' item.id %}">Подробнее</a>
     </div>
