@@ -20,9 +20,10 @@ class Sneaker(models.Model):
     size = models.IntegerField()
     price = models.FloatField()
     rating = models.FloatField()
+    descriptiondescription = models.TextField(blank=True, default="")
     release_date = models.DateField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-
+    
     def __str__(self):
         return self.name

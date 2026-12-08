@@ -1,8 +1,8 @@
 # Create your views here.
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
-from category.models import Sneaker
+from category.models import Brand, Category, Sneaker
 
 
 def sneaker_list(request: HttpRequest) -> HttpResponse:
@@ -45,3 +45,26 @@ def sneaker_list(request: HttpRequest) -> HttpResponse:
 def sneaker_detail(request: HttpRequest, id: int) -> HttpResponse:
     sneaker: Sneaker = Sneaker.objects.get(id=id)
     return render(request, "detail.html", {"sneaker": sneaker})
+
+
+def sneaker_create(request: HttpRequest) -> HttpResponse:
+    if request.method == "POST":
+        brand_id: str | None = request.POST.get("brand") or None
+        category_id: str | None = request.POST.get("category") or None
+
+        Sneaker.objects.create(
+            brand_id=int(brand_id) if brand_id else None,
+            category_id=int(category_id) if category_id else None,
+            name=request.POST.get("name", ""),
+            size=int(request.POST.get("size", 0)),
+            price=float(request.POST.get("price", 0)),
+            rating=float(request.POST.get("rating", 0)),
+            release_date=request.POST.get("release_date"),
+        )
+        return redirect("sneaker_list")
+
+    context = {
+        "brands": Brand.objects.all(),
+        "categories": Category.objects.all(),
+    }
+    return render(request, "create.html", context)
