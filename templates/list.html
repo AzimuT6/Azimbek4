@@ -22,6 +22,9 @@
 
   {% for item in sneakers %}
     <div class="box">
+      {% if item.image %}
+        <img src="{{ item.image.url }}" alt="{{ item.name }}" style="max-width: 180px; display: block; margin-bottom: 10px;">
+      {% endif %}
       <h3>{{ item.name }}</h3>
       <p>Бренд: {{ item.brand }} | Категория: {{ item.category.name }} | Размер: {{ item.size }} | Рейтинг: {{ item.rating }}</p>
       <p>Цена: {{ item.price }} | Релиз: {{ item.release_date }}</p>

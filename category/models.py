@@ -16,6 +16,7 @@ class Category(models.Model):
 class Sneaker(models.Model):
     brand = models.ForeignKey(Brand, on_delete=models.CASCADE, null=True, blank=True)
     category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True)
+    image = models.ImageField(upload_to="sneakers/", null=True, blank=True)
     name = models.CharField()
     size = models.IntegerField()
     price = models.FloatField()

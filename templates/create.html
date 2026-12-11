@@ -5,55 +5,21 @@
 {% block content %}
   <h1>Добавить кроссовки</h1>
 
-  <form method="post" class="box">
+  <form method="post" enctype="multipart/form-data" class="box">
     {% csrf_token %}
+    {{ form.non_field_errors }}
 
-    <p>
-      <label>Название:</label><br>
-      <input type="text" name="name" required>
-    </p>
+    {% for field in form %}
+      <p>
+        {{ field.label_tag }}<br>
+        {{ field }}
+        {% if field.errors %}
+          <br><span style="color: red;">{{ field.errors|striptags }}</span>
+        {% endif %}
+      </p>
+    {% endfor %}
 
-    <p>
-      <label>Бренд:</label><br>
-      <select name="brand">
-        <option value="">— Без бренда —</option>
-        {% for b in brands %}
-          <option value="{{ b.id }}">{{ b.name }}</option>
-        {% endfor %}
-      </select>
-    </p>
-
-    <p>
-      <label>Категория:</label><br>
-      <select name="category">
-        <option value="">— Без категории —</option>
-        {% for c in categories %}
-          <option value="{{ c.id }}">{{ c.name }}</option>
-        {% endfor %}
-      </select>
-    </p>
-
-    <p>
-      <label>Размер:</label><br>
-      <input type="number" name="size" required>
-    </p>
-
-    <p>
-      <label>Цена:</label><br>
-      <input type="number" step="any" name="price" required>
-    </p>
-
-    <p>
-      <label>Рейтинг:</label><br>
-      <input type="number" step="any" name="rating" required>
-    </p>
-
-    <p>
-      <label>Дата релиза (ГГГГ-ММ-ДД):</label><br>
-      <input type="date" name="release_date" required>
-    </p>
-
-    <button type="submit">Создать</button>
-    <a href="{% url 'sneaker_list' %}">Отмена</a>
+    <button type="submit">Сохранить</button>
+    <a href="{% url 'sneaker_list' %}">Назад</a>
   </form>
 {% endblock %}
